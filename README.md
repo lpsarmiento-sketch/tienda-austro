@@ -1,6 +1,6 @@
 # Tienda Austro — Semana 8
 
-Autor: [Escribe tu nombre]
+Autor: Lenin Sarmiento
 
 Proyecto académico de Astro con los seis productos y SVG originales de la referencia. Usa Layout, Header, Footer, ProductCard, Grid y Flexbox.
 
@@ -24,6 +24,6 @@ Para comprobar producción: `npm run build` y `npm run preview`.
 Los retos se mantienen fuera del catálogo principal para respetar el diseño de referencia. El botón Agregar muestra un aviso de demostración; no implementa carrito ni pagos.
 
 ## Entrega
-- GitHub: [añadir enlace]
-- Vercel: [añadir enlace]
-- Captura del catálogo: [añadir captura real después de ejecutar]
+- GitHub: https://github.com/lpsarmiento-sketch/tienda-austro.git
+- Vercel: https://tienda-austro.vercel.app/
+- Captura del catálogo: 
