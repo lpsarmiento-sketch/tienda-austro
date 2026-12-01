@@ -1,0 +1,10 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { productos } from "../data/productos.js";
+const categorias = [...new Set(productos.map(producto => producto.categoria))];
+---
+<Layout titulo="Categorías">
+  <h1>Productos por categoría</h1>
+  {categorias.map(categoria => <section><h2>{categoria}</h2><div class="grilla">{productos.filter(producto => producto.categoria === categoria).map(producto => <div><ProductCard {...producto} /><p><a href={`/producto/${producto.id}`}>Ver detalle</a>{producto.destacado && " · Destacado"} · Sin IVA: ${ (producto.precio / 1.15).toFixed(2) }</p></div>)}</div></section>)}
+</Layout>

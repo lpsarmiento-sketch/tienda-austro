@@ -1,0 +1,17 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { productos } from "../data/productos.js";
+const destacados = productos.filter(producto => producto.destacado);
+---
+<Layout titulo="Inicio">
+  <section class="hero">
+    <div><p class="subtitulo">HECHO A MANO · ECUADOR</p><h1>Tradición que cobra vida</h1><p>Descubre artesanías de Cuenca y del Austro ecuatoriano. Cada pieza cuenta una historia.</p><a class="boton" href="/productos">Ver catálogo</a></div>
+    <img src="/img/sombrero.svg" alt="Ilustración de un sombrero de paja toquilla" width="400" height="300" />
+  </section>
+  <section><h2>Productos destacados</h2><div class="grilla">{destacados.map(producto => <ProductCard {...producto} />)}</div></section>
+</Layout>
+<style>
+.hero { display: flex; align-items: center; gap: 24px; padding: 30px; background: #f6e7c8; border-radius: 18px; margin-bottom: 36px; } .hero div { flex: 1; } .hero img { width: 42%; height: auto; border-radius: 12px; } h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; margin: 12px 0; } .subtitulo { color: #b5482f; font-weight: bold; letter-spacing: 2px; font-size: .8rem; }
+@media(max-width:600px) { .hero { flex-direction: column; padding: 20px; } .hero img { width: 100%; } }
+</style>
