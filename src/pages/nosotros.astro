@@ -1,0 +1,23 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Beneficio from "../components/Beneficio.astro";
+---
+
+<Layout titulo="Nosotros" descripcion="Conoce Tienda Austro y las artesanías de Cuenca y del sur del Ecuador">
+  <h1>Nosotros</h1>
+  <p class="introduccion">En Tienda Austro reunimos artesanías de Cuenca y del sur del Ecuador. Nuestro catálogo te acerca a los materiales y las técnicas con los que se elaboran piezas para usar a diario o regalar.</p>
+
+  <section>
+    <h2>Qué encontrarás en Tienda Austro</h2>
+    <div class="grilla">
+      <Beneficio icono="🧶" titulo="Técnicas artesanales" texto="Conoce piezas elaboradas con técnicas como el tejido ikat y la filigrana." />
+      <Beneficio icono="📍" titulo="Oficios del Austro" texto="Descubre artesanías de lugares como Cuenca, Gualaceo y Chordeleg." />
+      <Beneficio icono="🎁" titulo="Piezas para usar y regalar" texto="Encuentra desde una taza para tu café hasta una bufanda para regalar." />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .introduccion { max-width: 65ch; }
+  section { margin-top: 32px; }
+</style>
