@@ -1,0 +1,34 @@
+---
+const talleres = [
+  { nombre: "Taller Barro del Austro", ciudad: "Cuenca", especialidad: "Cerámica artesanal" },
+  { nombre: "Taller Hilos del Valle", ciudad: "Gualaceo", especialidad: "Tejido ikat" },
+  { nombre: "Taller Hebras de Plata", ciudad: "Chordeleg", especialidad: "Joyería en filigrana" },
+];
+---
+
+<section>
+  <h2>Artesanos del Austro</h2>
+  <p>Talleres de ejemplo que representan oficios de la región.</p>
+  <div class="grilla">
+    {talleres.map(taller => (
+      <article>
+        <h3>{taller.nombre}</h3>
+        <p>{taller.ciudad} · {taller.especialidad}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  section { margin-top: 36px; }
+
+  article {
+    background: #fff;
+    border: 1px solid #eadac4;
+    border-radius: 14px;
+    padding: 20px;
+  }
+
+  h3 { margin: 0 0 8px; }
+  article p { margin: 0; }
+</style>
