@@ -1,69 +1,199 @@
----
+﻿---
 import Layout from "../layouts/Layout.astro";
+
+const preguntas = [
+  {
+    pregunta: "¿Dónde puedo ver los productos?",
+    respuesta: "En el catálogo encontrarás las artesanías, sus precios y los detalles de cada pieza.",
+  },
+  {
+    pregunta: "¿A dónde realizan envíos?",
+    respuesta: "La zona de entrega de Tienda Austro es Cuenca, Ecuador.",
+  },
+  {
+    pregunta: "¿En qué moneda están los precios?",
+    respuesta: "Los precios del catálogo están en dólares estadounidenses e incluyen IVA.",
+  },
+];
 ---
 
-<Layout titulo="Contacto" descripcion="Información sobre productos, envíos y atención de Tienda Austro">
-  <h1>Contacto</h1>
+<Layout titulo="Contacto" descripcion="Consulta sobre las artesanías, los envíos y la atención de Tienda Austro">
+  <header class="bienvenida">
+    <p class="subtitulo">Estamos al otro lado</p>
+    <div>
+      <h1>Conversemos</h1>
+      <p>¿Tienes una duda sobre nuestras artesanías? Conoce más sobre el trabajo de los artesanos de Cuenca y del Austro ecuatoriano.</p>
+    </div>
+  </header>
+
   <div class="contacto">
-    <section class="consultas">
-      <h2>Consultas sobre productos</h2>
-      <p>En el catálogo encontrarás los precios y los detalles de cada pieza artesanal.</p>
-      <a class="boton" href="/productos">Ver catálogo</a>
+    <section class="mensaje">
+      <h2>Escríbenos</h2>
+      <form id="formulario-contacto" aria-describedby="aviso-formulario">
+        <div class="datos">
+          <label>
+            Nombre
+            <input name="nombre" autocomplete="name" placeholder="Tu nombre" required />
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" autocomplete="email" placeholder="tu@email.com" required />
+          </label>
+        </div>
+
+        <label>
+          Asunto
+          <select name="asunto" required>
+            <option value="">Elige una opción</option>
+            <option value="productos">Productos</option>
+            <option value="envios">Envíos</option>
+            <option value="otro">Otro</option>
+          </select>
+        </label>
+
+        <label>
+          Mensaje
+          <textarea name="mensaje" rows="5" placeholder="Cuéntanos, te leemos..." required></textarea>
+        </label>
+
+        <p id="aviso-formulario">Formulario de demostración. El envío de mensajes aún no está habilitado.</p>
+        <div><button class="boton" type="submit" disabled>Probar formulario</button></div>
+        <p id="estado-formulario" role="status"></p>
+      </form>
     </section>
 
-    <section class="envios">
-      <h2>Envíos</h2>
-      <p>La zona de entrega de Tienda Austro es Cuenca, Ecuador.</p>
-    </section>
-
-    <aside class="informacion" aria-labelledby="titulo-informacion">
-      <h2 id="titulo-informacion">Información de atención</h2>
-      <h3>Horarios</h3>
-      <p>Por confirmar.</p>
-      <h3>Ubicación</h3>
-      <p>Cuenca, Ecuador.</p>
-      <h3>Redes sociales</h3>
-      <p>Perfiles oficiales por confirmar.</p>
+    <aside class="informacion" aria-label="Información de atención">
+      <div>
+        <h2>Horario</h2>
+        <p>Lunes a viernes<br />10:00 a 18:00</p>
+      </div>
+      <div>
+        <h2>Ubicación</h2>
+        <p>Centro Histórico<br />Cuenca, Ecuador</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Centro+Hist%C3%B3rico+Cuenca+Ecuador">Ver en el mapa</a>
+      </div>
+      <div>
+        <h2>Redes</h2>
+        <p>Instagram · Pinterest</p>
+        <p>Perfiles oficiales por confirmar.</p>
+      </div>
     </aside>
+
+    <section class="preguntas">
+      <h2>Preguntas frecuentes</h2>
+      {preguntas.map(({ pregunta, respuesta }) => (
+        <details>
+          <summary>{pregunta}</summary>
+          <p>{respuesta}</p>
+        </details>
+      ))}
+      <a href="/productos">Ver catálogo</a>
+    </section>
   </div>
 </Layout>
 
+<script>
+  const formulario = document.querySelector("#formulario-contacto");
+  const boton = formulario?.querySelector("button");
+  const estado = document.querySelector("#estado-formulario");
+
+  if (formulario && boton && estado) {
+    formulario.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+      estado.textContent = "Los campos son válidos. Tu mensaje no se envió.";
+    });
+
+    formulario.addEventListener("input", () => {
+      estado.textContent = "";
+    });
+
+    boton.disabled = false;
+  }
+</script>
+
 <style>
+  .bienvenida {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: start;
+    gap: 24px;
+    padding: 36px;
+    background: #f6e7c8;
+    border-radius: 18px;
+  }
+
+  h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+  h2 { margin: 0 0 12px; }
+  p { margin: 0; }
+  .subtitulo {
+    color: #b5482f;
+    font-size: .8rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
   .contacto {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     grid-template-areas:
-      "consultas informacion"
-      "envios informacion";
+      "mensaje informacion"
+      "preguntas preguntas";
     gap: 24px;
     margin-top: 24px;
     overflow-wrap: anywhere;
   }
 
-  .consultas { grid-area: consultas; }
-  .envios { grid-area: envios; }
-  .informacion { grid-area: informacion; }
+  .mensaje { grid-area: mensaje; }
+  .informacion { grid-area: informacion; background: #f6e7c8; }
+  .preguntas { grid-area: preguntas; }
 
   section, aside {
+    padding: 24px;
+    background: #fff;
     border: 1px solid #eadac4;
     border-radius: 14px;
-    padding: 20px;
-    background: #fff;
   }
 
-  aside { background: #f6e7c8; }
-  h2 { margin-top: 0; }
-  h3 { margin-bottom: 4px; }
-  aside p { margin: 0; }
+  form, .datos, label { display: grid; gap: 8px; }
+  form { gap: 16px; }
+  .datos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  label { font-weight: 600; }
+
+  input, select, textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #d7ccbd;
+    border-radius: 8px;
+    background: #fcf7ef;
+    color: inherit;
+    font: inherit;
+  }
+
+  textarea { resize: vertical; }
+  a { color: #923822; }
+  #aviso-formulario, #estado-formulario { color: #655f59; font-size: .9rem; }
+  #estado-formulario:empty { display: none; }
+
+  aside div + div { border-top: 1px solid #dcc8a7; margin-top: 20px; padding-top: 20px; }
+  aside h2 { font-size: 1.1rem; }
+  aside a, .preguntas a { display: inline-block; margin-top: 8px; }
+
+  details { padding: 12px 0; border-bottom: 1px solid #eadac4; }
+  details p { margin-top: 8px; }
+  summary { cursor: pointer; font-weight: 600; }
 
   @media (max-width: 600px) {
+    .bienvenida, .contacto, .datos { grid-template-columns: minmax(0, 1fr); }
+    .bienvenida { padding: 20px; gap: 12px; }
     .contacto {
-      grid-template-columns: minmax(0, 1fr);
       grid-template-areas:
-        "consultas"
-        "envios"
-        "informacion";
+        "mensaje"
+        "informacion"
+        "preguntas";
       gap: 16px;
     }
+    section, aside { padding: 20px; }
   }
 </style>
